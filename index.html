@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth scroll-pt-24">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atiza Motors | Seminuevas y Taller a Domicilio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome para Íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        'atiza-red': '#E63946',
+                        'atiza-dark': '#0B0C10',
+                        'atiza-gray': '#1F2833',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { background-color: #0B0C10; color: #f3f4f6; }
+        
+        /* Animaciones para menús desplegables */
+        .dropdown-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease-in-out;
+        }
+        .dropdown-content.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Animación de giro para iconos */
+        .rotate-180 { transform: rotate(180deg); }
+        .rotate-90 { transform: rotate(90deg); }
+        
+        /* Estilo para el botón de arranque */
+        .engine-btn:active { transform: scale(0.95); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- HEADER & NAVEGACIÓN -->
+    <header class="fixed w-full top-0 z-50 bg-atiza-dark/95 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="font-heading text-3xl font-bold tracking-wider text-white">
+                        ATIZA<span class="text-atiza-red">MOTORS</span>
+                    </a>
+                </div>
+                
+                <!-- Menú Desktop -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#nosotros" class="text-gray-300 hover:text-white font-semibold transition-colors">Nosotros</a>
+                    <a href="#catalogo" class="text-gray-300 hover:text-white font-semibold transition-colors">Catálogo</a>
+                    <a href="#servicios" class="text-gray-300 hover:text-white font-semibold transition-colors">Servicios</a>
+                    <a href="#contacto" class="bg-atiza-red text-white px-5 py-2 rounded-md font-bold uppercase tracking-wide hover:bg-red-700 transition-colors">Contacto</a>
+                </nav>
+
+                <!-- Botón Menú Móvil -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none p-2" onclick="toggleMobileMenu()">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-atiza-gray border-b border-gray-800">
+            <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col">
+                <a href="#nosotros" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white block px-3 py-3 rounded-md text-base font-bold uppercase border-b border-gray-700">Nosotros</a>
+                <a href="#catalogo" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white block px-3 py-3 rounded-md text-base font-bold uppercase border-b border-gray-700">Catálogo</a>
+                <a href="#servicios" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white block px-3 py-3 rounded-md text-base font-bold uppercase border-b border-gray-700">Servicios</a>
+                <a href="#contacto" onclick="toggleMobileMenu()" class="text-atiza-red hover:text-white block px-3 py-3 rounded-md text-base font-bold uppercase">Contacto</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-24 pb-12 lg:pt-32 lg:pb-24 overflow-hidden min-h-[85vh] flex items-center">
+        <!-- Fondo oscuro -->
+        <div class="absolute inset-0 z-0 bg-atiza-dark"></div>
+        <!-- Imagen de fondo con opacidad -->
+        <div class="absolute inset-0 z-0 bg-[url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center opacity-30"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl md:text-7xl font-heading font-bold text-white mb-6 tracking-tight uppercase">
+                TU MOTO, <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-atiza-red to-red-500">NUESTRA PASIÓN</span>
+            </h1>
+            <p class="mt-4 text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto mb-10 font-light">
+                Agencia de motos multimarcas, venta por encargo y servicios de mecánica especializada a domicilio en Atizapán de Zaragoza y alrededores.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#catalogo" class="bg-atiza-red text-white px-8 py-4 rounded font-bold uppercase tracking-widest hover:bg-red-700 hover:scale-105 transition-all shadow-[0_0_15px_rgba(230,57,70,0.5)]">
+                    Ver Catálogo
+                </a>
+                <a href="#servicios" class="bg-transparent border border-white text-white px-8 py-4 rounded font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-all">
+                    Servicios
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section id="nosotros" class="py-20 bg-atiza-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-heading font-bold text-white uppercase mb-4 border-l-4 border-atiza-red pl-4">Somos Atiza Motors</h2>
+                    <p class="text-gray-400 mb-6 text-lg leading-relaxed">
+                        Somos una empresa nueva y apasionada, nacida en el corazón de <strong>Atizapán de Zaragoza</strong>. Entendemos los retos de movilidad de nuestra zona: las subidas, el tráfico y la necesidad de una atención honesta.
+                    </p>
+                    <p class="text-gray-400 mb-6 text-lg leading-relaxed">
+                        Nuestro compromiso es acercarte la moto de tus sueños y brindarte servicio mecánico directamente en la puerta de tu casa. Sin complicaciones, sin engaños.
+                    </p>
+                    <div class="bg-atiza-gray p-6 rounded-lg border border-gray-800">
+                        <h3 class="text-xl font-bold text-white mb-2"><i class="fa-solid fa-map-location-dot text-atiza-red mr-2"></i> Zona de Cobertura</h3>
+                        <p class="text-gray-400">Atizapán de Zaragoza y alrededores.</p>
+                        <hr class="border-gray-700 my-4">
+                        <h3 class="text-xl font-bold text-white mb-2"><i class="fa-solid fa-clock text-atiza-red mr-2"></i> Horarios de Atención</h3>
+                        <p class="text-gray-400">Lunes a Sábado: 9:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+                <div class="relative rounded-lg overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1599256621730-535171e28e50?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mecánico de motos" class="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
+                        <p class="text-white font-bold text-xl uppercase tracking-wider">Servicio Certificado</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATÁLOGO POR MARCAS -->
+    <section id="catalogo" class="py-20 bg-atiza-gray border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-heading font-bold text-white uppercase mb-4 tracking-wider">Catálogo <span class="text-atiza-red">Multimarca</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    Si no tenemos el modelo en físico, <strong class="text-white">LO CONSEGUIMOS POR ENCARGO</strong>. 
+                    <br> *(Aplica costo extra de logística, maniobras y entrega a domicilio).
+                </p>
+            </div>
+
+            <div class="space-y-6">
+                
+                <!-- MARCA 1: ITALIKA -->
+                <div class="bg-atiza-dark border border-gray-700 rounded-xl overflow-hidden">
+                    <button onclick="toggleBrand('italika')" class="w-full px-6 py-5 flex justify-between items-center bg-zinc-900 hover:bg-black transition-colors focus:outline-none">
+                        <div class="flex items-center gap-4">
+                            <i class="fa-solid fa-key text-atiza-red text-xl"></i>
+                            <h3 class="text-2xl font-bold text-white uppercase tracking-wider">ITALIKA</h3>
+                        </div>
+                        <i id="icon-brand-italika" class="fa-solid fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    
+                    <div id="brand-italika" class="dropdown-content bg-atiza-dark">
+                        <div class="p-6">
+                            <!-- Aviso de encargo -->
+                            <div class="bg-red-900/20 border border-red-500/50 rounded-lg p-4 mb-8 text-center">
+                                <p class="text-red-200 text-sm">
+                                    <i class="fa-solid fa-truck-fast mr-2"></i><strong>VENTA POR ENCARGO:</strong> Cualquier modelo Italika (FT150, DM200, Línea Z, Vort-X) hasta la puerta de tu casa. Incluye armado profesional.
+                                </p>
+                            </div>
+
+                            <!-- Grid de Motos Italika -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                
+                                <!-- Tarjeta Italika 250Z -->
+                                <div class="bg-zinc-900 rounded-lg overflow-hidden border border-gray-800 shadow-lg flex flex-col">
+                                    <div class="h-56 bg-white flex items-center justify-center p-4">
+                                        <!-- Imagen de la 250Z -->
+                                        <img src="https://imgs.search.brave.com/X5eAFS0H86qiMUOC70OD5DCTF2qX8XTFB68u6ac2Dqo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9odHRw/Mi5tbHN0YXRpYy5j/b20vRF9RX05QXzJY/Xzk3OTI5NS1NTE04/MzM2NDM0OTQ5MV8w/MzIwMjUtRS1pdGFs/aWthLTI1MHoud2Vi/cA" alt="Italika 250Z" class="max-h-full object-contain hover:scale-110 transition-transform duration-500">
+                                    </div>
+                                    <div class="p-6 flex-1 flex flex-col">
+                                        <h4 class="text-xl font-bold text-white uppercase mb-1">Italika 250Z (2025)</h4>
+                                        <p class="text-gray-500 text-sm mb-4">La naked perfecta para las calles y pendientes de Atizapán.</p>
+                                        
+                                        <!-- Botón Sub-menú Interactivo Restaurado -->
+                                        <button onclick="toggleMoto('250z')" class="flex justify-between items-center w-full bg-black border border-gray-700 p-3 rounded mb-4 hover:border-gray-500 transition-colors focus:outline-none">
+                                            <span class="text-white font-bold text-sm">Ver Características</span>
+                                            <i id="icon-moto-250z" class="fa-solid fa-chevron-down text-atiza-red transition-transform duration-300"></i>
+                                        </button>
+                                        
+                                        <!-- Características Desplegables (Ocultas por defecto) -->
+                                        <div id="moto-250z" class="dropdown-content bg-black border border-gray-800 rounded p-4 space-y-2 mb-4">
+                                            <div class="flex justify-between text-sm border-b border-gray-800 pb-1">
+                                                <span class="text-gray-400">Motor</span><span class="text-white font-bold">250cc</span>
+                                            </div>
+                                            <div class="flex justify-between text-sm border-b border-gray-800 pb-1">
+                                                <span class="text-gray-400">Rendimiento</span><span class="text-white font-bold">~23.5 km/l</span>
+                                            </div>
+                                            <div class="flex justify-between text-sm pb-1">
+                                                <span class="text-gray-400">Transmisión</span><span class="text-white font-bold">6 Velocidades</span>
+                                            </div>
+                                            <p class="text-xs text-gray-400 mt-2">Excelente torque para subir pendientes sin forzar la máquina. Fácil acceso a refacciones en la zona.</p>
+                                        </div>
+                                        
+                                        <!-- Botón Cotizar que autocompleta -->
+                                        <button onclick="prefillForm('Italika 250Z (2025)')" class="mt-auto w-full block text-center bg-transparent border border-atiza-red text-atiza-red py-3 text-sm font-bold uppercase tracking-widest hover:bg-atiza-red hover:text-white transition-colors rounded">
+                                            Cotizar esta Moto
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Tarjeta Italika DM200 -->
+                                <div class="bg-zinc-900 rounded-lg overflow-hidden border border-gray-800 shadow-lg flex flex-col">
+                                    <div class="h-56 bg-white flex items-center justify-center p-4">
+                                        <!-- Imagen de la DM200 -->
+                                        <img src="https://imgs.search.brave.com/e-XmPenqsF0DQ66zdFSKxjFQAZHG4ayxIyL1qRoA7ts/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL0kv/NjFtN3Yzc1ZZSEwu/anBn" alt="Italika DM 200" class="max-h-full object-contain hover:scale-110 transition-transform duration-500">
+                                    </div>
+                                    <div class="p-6 flex-1 flex flex-col">
+                                        <h4 class="text-xl font-bold text-white uppercase mb-1">Italika DM 200</h4>
+                                        <p class="text-gray-500 text-sm mb-4">Doble propósito, ideal para baches y terracería.</p>
+                                        
+                                        <!-- Botón Sub-menú Interactivo Restaurado -->
+                                        <button onclick="toggleMoto('dm200')" class="flex justify-between items-center w-full bg-black border border-gray-700 p-3 rounded mb-4 hover:border-gray-500 transition-colors focus:outline-none">
+                                            <span class="text-white font-bold text-sm">Ver Características</span>
+                                            <i id="icon-moto-dm200" class="fa-solid fa-chevron-down text-atiza-red transition-transform duration-300"></i>
+                                        </button>
+                                        
+                                        <!-- Características Desplegables (Ocultas por defecto) -->
+                                        <div id="moto-dm200" class="dropdown-content bg-black border border-gray-800 rounded p-4 space-y-2 mb-4">
+                                            <div class="flex justify-between text-sm border-b border-gray-800 pb-1">
+                                                <span class="text-gray-400">Año Modelo</span><span class="text-white font-bold">2020</span>
+                                            </div>
+                                            <p class="text-xs text-gray-400 mt-2 leading-relaxed">No importa qué tipo de camino elijas recorrer, esta moto tiene lo necesario para avanzar por cualquier terreno.</p>
+                                        </div>
+
+                                        <button onclick="prefillForm('Italika DM 200 (2020)')" class="mt-auto w-full block text-center bg-transparent border border-atiza-red text-atiza-red py-3 text-sm font-bold uppercase tracking-widest hover:bg-atiza-red hover:text-white transition-colors rounded">
+                                            Cotizar esta Moto
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Tarjeta Genérica -->
+                                <div class="bg-atiza-gray border border-dashed border-gray-600 rounded-lg overflow-hidden flex flex-col justify-center items-center text-center p-8">
+                                    <i class="fa-solid fa-magnifying-glass text-4xl text-gray-500 mb-4"></i>
+                                    <h4 class="text-lg font-bold text-white uppercase mb-2">¿Buscas otro modelo?</h4>
+                                    <p class="text-gray-500 text-sm mb-6">Motonetas, Línea Z, FTs... cotízala y te la llevamos.</p>
+                                    <button onclick="prefillForm('Modelo Italika (Especificar en mensaje)')" class="bg-atiza-red text-white px-6 py-2 rounded text-sm font-bold uppercase tracking-widest hover:bg-red-700 transition-colors">Solicitar Modelo</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MARCA 2: VENTO -->
+                <div class="bg-atiza-dark border border-gray-700 rounded-xl overflow-hidden">
+                    <button onclick="toggleBrand('vento')" class="w-full px-6 py-5 flex justify-between items-center bg-zinc-900 hover:bg-black transition-colors focus:outline-none">
+                        <div class="flex items-center gap-4">
+                            <i class="fa-solid fa-key text-white text-xl"></i>
+                            <h3 class="text-2xl font-bold text-white uppercase tracking-wider">VENTO</h3>
+                        </div>
+                        <i id="icon-brand-vento" class="fa-solid fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    
+                    <div id="brand-vento" class="dropdown-content bg-atiza-dark">
+                        <div class="p-6">
+                            <div class="bg-red-900/20 border border-red-500/50 rounded-lg p-4 mb-8 text-center">
+                                <p class="text-red-200 text-sm">
+                                    <i class="fa-solid fa-truck-fast mr-2"></i><strong>VENTA POR ENCARGO:</strong> Rocketman, Nitrox, Crossmax, Screamer... Cotiza la tuya con entrega a domicilio.
+                                </p>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div class="bg-zinc-900 p-6 rounded-lg border border-gray-800 text-center">
+                                    <i class="fa-solid fa-motorcycle text-5xl text-gray-600 mb-4"></i>
+                                    <h4 class="text-white font-bold text-xl mb-2">Línea Rebel / Urban</h4>
+                                    <p class="text-gray-500 mb-4">Estilo y potencia para la ciudad.</p>
+                                    <button onclick="prefillForm('Cotizar Vento Línea Rebel/Urban')" class="border border-white text-white px-6 py-2 rounded hover:bg-white hover:text-black transition-colors">Cotizar</button>
+                                </div>
+                                <div class="bg-zinc-900 p-6 rounded-lg border border-gray-800 text-center">
+                                    <i class="fa-solid fa-route text-5xl text-gray-600 mb-4"></i>
+                                    <h4 class="text-white font-bold text-xl mb-2">Línea Doble Propósito</h4>
+                                    <p class="text-gray-500 mb-4">Crossmax para cualquier terreno.</p>
+                                    <button onclick="prefillForm('Cotizar Vento Crossmax/Doble Propósito')" class="border border-white text-white px-6 py-2 rounded hover:bg-white hover:text-black transition-colors">Cotizar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OTRAS MARCAS -->
+                <div class="bg-atiza-dark border border-gray-700 rounded-xl overflow-hidden">
+                    <button onclick="toggleBrand('otras')" class="w-full px-6 py-5 flex justify-between items-center bg-zinc-900 hover:bg-black transition-colors focus:outline-none">
+                        <div class="flex items-center gap-4">
+                            <i class="fa-solid fa-globe text-gray-400 text-xl"></i>
+                            <h3 class="text-2xl font-bold text-white uppercase tracking-wider">OTRAS MARCAS</h3>
+                        </div>
+                        <i id="icon-brand-otras" class="fa-solid fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    
+                    <div id="brand-otras" class="dropdown-content bg-atiza-dark">
+                        <div class="p-6 text-center">
+                            <p class="text-gray-400 mb-6">También conseguimos modelos específicos de las siguientes marcas (Bajo Pedido Especial):</p>
+                            <div class="flex flex-wrap justify-center gap-4 mb-6">
+                                <span class="bg-gray-800 px-4 py-2 rounded-full text-white font-bold text-sm">Bajaj</span>
+                                <span class="bg-gray-800 px-4 py-2 rounded-full text-white font-bold text-sm">Yamaha</span>
+                                <span class="bg-gray-800 px-4 py-2 rounded-full text-white font-bold text-sm">Honda</span>
+                                <span class="bg-gray-800 px-4 py-2 rounded-full text-white font-bold text-sm">Suzuki</span>
+                            </div>
+                            <button onclick="prefillForm('Cotizar Moto de Otra Marca (Especificar)')" class="bg-atiza-red text-white px-8 py-3 rounded font-bold uppercase tracking-widest hover:bg-red-700 transition-colors">Cotizar Modelo Específico</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="py-20 bg-atiza-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-heading font-bold text-white uppercase mb-4 tracking-wider">Nuestros <span class="text-atiza-red">Servicios</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Soluciones integrales hasta tu domicilio. Transparencia y profesionalismo garantizado.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- TALLER A DOMICILIO -->
+                <div class="bg-atiza-gray border border-gray-800 rounded-xl overflow-hidden hover:border-gray-600 transition-colors shadow-lg">
+                    <div class="p-8 text-center cursor-pointer" onclick="toggleService('taller')">
+                        <div class="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fa-solid fa-wrench text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white uppercase mb-2">Taller a Domicilio</h3>
+                        <p class="text-gray-400 text-sm mb-4">Servicios, afinaciones y reparaciones en tu casa.</p>
+                        <i id="icon-service-taller" class="fa-solid fa-plus text-atiza-red transition-transform duration-300"></i>
+                    </div>
+                    
+                    <div id="service-taller" class="dropdown-content bg-zinc-900 border-t border-gray-800">
+                        <div class="p-6">
+                            <ul class="text-sm text-gray-400 space-y-3 mb-4">
+                                <li class="flex items-start"><i class="fa-solid fa-check text-atiza-red mt-1 mr-2"></i> Afinaciones y Cambios de aceite.</li>
+                                <li class="flex items-start"><i class="fa-solid fa-check text-atiza-red mt-1 mr-2"></i> Cambio de balatas y kit de arrastre.</li>
+                                <li class="flex items-start"><i class="fa-solid fa-check text-atiza-red mt-1 mr-2"></i> Fallas eléctricas y diagnóstico.</li>
+                            </ul>
+                            <div class="bg-black p-3 rounded border border-gray-800 text-xs text-gray-300 mb-4">
+                                <strong class="text-white block mb-1">IMPORTANTE:</strong>
+                                La visita a domicilio y el chequeo/diagnóstico generan un costo. <br>
+                                Las reparaciones no tienen precio fijo web; se cotizan tras la revisión.
+                            </div>
+                            <button onclick="prefillForm('Solicitar Chequeo a Domicilio')" class="w-full bg-atiza-red text-white py-2 rounded text-sm font-bold uppercase hover:bg-red-700">Agendar Visita</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CURSOS DE MANEJO -->
+                <div class="bg-atiza-gray border border-gray-800 rounded-xl overflow-hidden hover:border-gray-600 transition-colors shadow-lg">
+                    <div class="p-8 text-center cursor-pointer" onclick="toggleService('cursos')">
+                        <div class="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fa-solid fa-motorcycle text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white uppercase mb-2">Cursos de Manejo</h3>
+                        <p class="text-gray-400 text-sm mb-4">Aprende a rodar con seguridad e instructores.</p>
+                        <i id="icon-service-cursos" class="fa-solid fa-plus text-atiza-red transition-transform duration-300"></i>
+                    </div>
+                    
+                    <div id="service-cursos" class="dropdown-content bg-zinc-900 border-t border-gray-800">
+                        <div class="p-6">
+                            <div class="space-y-4 mb-4">
+                                <div class="bg-black p-3 rounded border border-gray-800">
+                                    <h4 class="text-white font-bold text-sm mb-1">Nivel Básico</h4>
+                                    <p class="text-xs text-gray-400">Desde cero. Controles, equilibrio y arranque seguro.</p>
+                                </div>
+                                <div class="bg-black p-3 rounded border border-gray-800">
+                                    <h4 class="text-white font-bold text-sm mb-1">Nivel Intermedio</h4>
+                                    <p class="text-xs text-gray-400">Tráfico urbano, filtrado seguro y frenado de emergencia.</p>
+                                </div>
+                                <div class="bg-black p-3 rounded border border-gray-800">
+                                    <h4 class="text-white font-bold text-sm mb-1">Nivel Avanzado</h4>
+                                    <p class="text-xs text-gray-400">Técnicas en curvas, manejo en lluvia y pendientes pronunciadas.</p>
+                                </div>
+                            </div>
+                            <button onclick="prefillForm('Información sobre Cursos de Manejo')" class="w-full border border-atiza-red text-atiza-red py-2 rounded text-sm font-bold uppercase hover:bg-atiza-red hover:text-white transition-colors">Cotizar Curso</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GRÚA -->
+                <div class="bg-atiza-gray border border-gray-800 rounded-xl overflow-hidden hover:border-gray-600 transition-colors shadow-lg relative">
+                    <div class="absolute top-4 right-4 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded animate-pulse">PRÓXIMAMENTE</div>
+                    <div class="p-8 text-center opacity-70">
+                        <div class="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fa-solid fa-truck-pickup text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white uppercase mb-2">Servicio de Grúa</h3>
+                        <p class="text-gray-400 text-sm mb-4">Rescate y traslado de emergencias en la zona.</p>
+                        <p class="text-xs text-atiza-red font-bold mt-4">Estamos preparando las unidades.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="py-20 bg-atiza-gray border-t border-gray-800 relative">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-atiza-dark p-8 md:p-10 rounded-2xl shadow-2xl border border-gray-700">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-heading font-bold text-white uppercase mb-2">Agenda o Cotiza</h2>
+                    <p class="text-gray-400 text-sm">Completa los datos y te atenderemos vía WhatsApp al instante.</p>
+                </div>
+
+                <!-- Aviso de Cotización -->
+                <div class="bg-[#1e231e] border border-[#25D366] rounded-lg p-4 mb-8 flex gap-4 items-start">
+                    <i class="fa-brands fa-whatsapp text-3xl text-[#25D366] mt-1"></i>
+                    <div>
+                        <h4 class="text-white font-bold mb-1">Cotización Web Formal: <span class="text-[#25D366]">$35 MXN</span></h4>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Para filtrar solicitudes y brindar atención preferencial, la cotización de motos o servicios por esta vía requiere un comprobante de pago de $35 pesos. Envía los datos y anexa tu comprobante en el chat.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FORMULARIO -->
+                <form id="whatsappForm" onsubmit="enviarWhatsApp(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Tu Nombre Completo</label>
+                            <input type="text" id="wa-nombre" required class="w-full bg-black border border-gray-700 rounded p-3 text-white focus:outline-none focus:border-atiza-red transition-colors placeholder-gray-600" placeholder="Ej. Juan Pérez">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Modelo de tu Moto (o la que buscas)</label>
+                            <input type="text" id="wa-modelo" required class="w-full bg-black border border-gray-700 rounded p-3 text-white focus:outline-none focus:border-atiza-red transition-colors placeholder-gray-600" placeholder="Ej. Italika 250Z">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Detalles del Servicio o Cotización</label>
+                        <textarea id="wa-detalles" rows="4" required class="w-full bg-black border border-gray-700 rounded p-3 text-white focus:outline-none focus:border-atiza-red transition-colors placeholder-gray-600" placeholder="Describe qué necesitas (falla mecánica, cotizar moto, info de curso...)"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-[#25D366] hover:bg-[#20b858] text-white font-bold py-4 rounded-lg uppercase tracking-wider transition-colors flex items-center justify-center gap-3 text-lg shadow-lg">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i> Enviar a WhatsApp
+                    </button>
+                    <p class="text-center text-xs text-gray-500 mt-4">
+                        Número de atención: +52 823 126 4073 <br>
+                        Al hacer clic, se abrirá tu aplicación de WhatsApp. Recuerda adjuntar tu comprobante de $35 MXN.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-10 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="font-heading text-2xl font-bold tracking-wider text-white mb-4">ATIZA<span class="text-atiza-red">MOTORS</span></h2>
+            <p class="text-gray-500 text-sm mb-6">Atizapán de Zaragoza, Estado de México.</p>
+            <div class="flex justify-center space-x-6 mb-6">
+                <a href="#" class="text-gray-500 hover:text-white transition-colors text-xl"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" class="text-gray-500 hover:text-white transition-colors text-xl"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="text-gray-500 hover:text-[#25D366] transition-colors text-xl"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+            <p class="text-gray-700 text-xs">&copy; 2026 Atiza Motors. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Lógica del Menú Móvil
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+            }
+        }
+
+        // Lógica de Acordeones Universales (Marcas, Motos, Servicios)
+        function toggleElement(contentId, iconId, openClass) {
+            const content = document.getElementById(contentId);
+            const icon = document.getElementById(iconId);
+            
+            if (!content || !icon) return; // Protección contra errores
+
+            if (content.classList.contains('show')) {
+                content.classList.remove('show');
+                icon.classList.remove(openClass);
+            } else {
+                content.classList.add('show');
+                icon.classList.add(openClass);
+            }
+        }
+
+        // Wrappers para claridad
+        function toggleBrand(brandId) {
+            toggleElement('brand-' + brandId, 'icon-brand-' + brandId, 'rotate-180');
+        }
+
+        // Función corregida para el sub-menú de las motos
+        function toggleMoto(motoId) {
+            toggleElement('moto-' + motoId, 'icon-moto-' + motoId, 'rotate-180'); 
+        }
+
+        function toggleService(serviceId) {
+            toggleElement('service-' + serviceId, 'icon-service-' + serviceId, 'rotate-90');
+        }
+
+        // Auto-llenado de Formulario Inteligente
+        function prefillForm(modelName) {
+            // 1. Encontrar el input
+            const inputMoto = document.getElementById('wa-modelo');
+            if (inputMoto) {
+                // 2. Llenar el valor
+                inputMoto.value = modelName;
+            }
+            
+            // 3. Hacer scroll suave hasta la sección de contacto
+            document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Envío de WhatsApp
+        function enviarWhatsApp(event) {
+            event.preventDefault(); // Evitar que la página recargue
+            
+            const numero = "528231264073";
+            const nombre = document.getElementById('wa-nombre').value;
+            const modelo = document.getElementById('wa-modelo').value;
+            const detalles = document.getElementById('wa-detalles').value;
+
+            // Construir el mensaje
+            const mensaje = `*NUEVA SOLICITUD WEB ATIZA MOTORS*%0A%0A` +
+                            `*Nombre:* ${nombre}%0A` +
+                            `*Modelo/Moto:* ${modelo}%0A` +
+                            `*Detalles:* ${detalles}%0A%0A` +
+                            `_Nota: Anexo a este mensaje el comprobante de pago de $35 MXN por concepto de cotización._`;
+
+            // Abrir link de WhatsApp
+            const url = `https://wa.me/${numero}?text=${mensaje}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
